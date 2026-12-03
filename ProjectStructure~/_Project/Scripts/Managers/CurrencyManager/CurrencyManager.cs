@@ -8,10 +8,9 @@ public class CurrencyManager : GameResourceManager<ItemType>
     {
         get
         {
-            SaveManager saveManager = ServiceLocator.Game.Get<SaveManager>();
             return new Dictionary<ItemType, SaveValue<int>>()
             {
-                { ItemType.Coin, saveManager.DataSave.CoinSaveValue }
+                { ItemType.Coin, GameServices.Data.CoinSaveValue }
             };
         }
     }

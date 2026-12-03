@@ -8,7 +8,7 @@ using UnityEditor;
 public class SoundManager : BaseSoundManager<SoundId>
 {
     protected override string SoundSoPath => "Assets/_Project/ScriptableObjects/SoundSo.asset";
-    protected override SettingData SettingData => ServiceLocator.Game.Get<SaveManager>().DataSave.SettingData;
+    protected override SettingData SettingData => GameServices.Data.SettingData;
 
 #if UNITY_EDITOR
     [InitializeOnLoadMethod]

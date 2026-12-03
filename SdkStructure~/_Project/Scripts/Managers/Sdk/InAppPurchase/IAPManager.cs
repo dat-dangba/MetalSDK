@@ -13,7 +13,7 @@ public class IAPManager : BaseIAPManager
         if (success)
         {
             //todo: TrackInAppPurchase
-            Sdk.GameAnalytics.TrackInAppPurchase(
+            SdkServices.GameAnalytics.TrackInAppPurchase(
                 new InAppPurchaseEvent(
                     (double)purchaseData.LocalizedPrice,
                     purchaseData.IsoCurrencyCode,
@@ -52,7 +52,7 @@ public class IAPManager : BaseIAPManager
         // Gói IsRemoveAds là NonConsumable: trạng thái đã mua do BaseIAPManager quản lý (IsProductPurchased)
         if (product.RewardDatas is { Count: > 0 })
         {
-            ServiceLocator.Game.Get<RewardManager>().Receive(product.RewardDatas);
+            GameServices.Reward.Receive(product.RewardDatas);
         }
 
         return true;

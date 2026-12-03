@@ -11,9 +11,9 @@ public class ShopManager : BaseShopManager<ItemType>
 
     public override void Initialize()
     {
-        _booster = ServiceLocator.Game.Get<BoosterManager>();
-        _currency = ServiceLocator.Game.Get<CurrencyManager>();
-        _reward = ServiceLocator.Game.Get<RewardManager>();
+        _booster = GameServices.Booster;
+        _currency = GameServices.Currency;
+        _reward = GameServices.Reward;
 #if UNITY_EDITOR
         Debug.LogWarning($"[ShopManager] Initialized");
 #endif

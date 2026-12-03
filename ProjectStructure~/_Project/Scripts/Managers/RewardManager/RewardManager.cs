@@ -10,9 +10,9 @@ public class RewardManager : BaseRewardManager<ItemType>
 
     public override void Initialize()
     {
-        _currency = ServiceLocator.Game.Get<CurrencyManager>();
-        _booster = ServiceLocator.Game.Get<BoosterManager>();
-        _lives = ServiceLocator.Game.Get<LivesManager>();
+        _currency = GameServices.Currency;
+        _booster = GameServices.Booster;
+        _lives = GameServices.Lives;
 #if UNITY_EDITOR
         Debug.LogWarning($"[RewardManager] Initialized");
 #endif

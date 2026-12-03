@@ -3,11 +3,11 @@ using Metal.Ads;
 
 public class AdsCondition : IAdsCondition
 {
-    private int Level => ServiceLocator.Game.Get<SaveManager>().DataSave.Level + 1;
+    private int Level => GameServices.Data.Level + 1;
 
     public int GetInterstitialAdCooldown()
     {
-        return Sdk.RemoteConfig.InterstitialAdCoolDown;
+        return SdkServices.RemoteConfig.InterstitialAdCoolDown;
     }
 
     public bool IsNoAds()
@@ -17,12 +17,12 @@ public class AdsCondition : IAdsCondition
 
     public string BannerAdNetwork()
     {
-        return Sdk.RemoteConfig.BannerAdNetwork;
+        return SdkServices.RemoteConfig.BannerAdNetwork;
     }
 
     public bool IsBannerAdEnabled()
     {
-        return Sdk.RemoteConfig.BannerAdEnabled;
+        return SdkServices.RemoteConfig.BannerAdEnabled;
     }
 
     public bool IsBannerAdEnabledAt(string adPlacement)
@@ -32,12 +32,12 @@ public class AdsCondition : IAdsCondition
 
     public string AppOpenAdNetwork()
     {
-        return Sdk.RemoteConfig.AppOpenAdNetwork;
+        return SdkServices.RemoteConfig.AppOpenAdNetwork;
     }
 
     public bool IsAppOpenAdEnabled()
     {
-        return Sdk.RemoteConfig.AppOpenAdEnabled;
+        return SdkServices.RemoteConfig.AppOpenAdEnabled;
     }
 
     public bool IsAppOpenAdEnabledAt(string adPlacement)
@@ -47,12 +47,12 @@ public class AdsCondition : IAdsCondition
 
     public string InterstitialAdNetwork()
     {
-        return Sdk.RemoteConfig.InterstitialAdNetwork;
+        return SdkServices.RemoteConfig.InterstitialAdNetwork;
     }
 
     public bool IsInterstitialAdEnabled()
     {
-        return Sdk.RemoteConfig.InterstitialAdEnabled;
+        return SdkServices.RemoteConfig.InterstitialAdEnabled;
     }
 
     public bool IsInterstitialAdEnabledAt(string adPlacement)
@@ -60,7 +60,7 @@ public class AdsCondition : IAdsCondition
         switch (adPlacement)
         {
             case AdPlacement.INTERSTITIAL_AD_CLAIM_COIN_VICTORY:
-                bool result = Sdk.RemoteConfig.TryGetAdConfig(adPlacement, out WinCountAdConfig adConfig);
+                bool result = SdkServices.RemoteConfig.TryGetAdConfig(adPlacement, out WinCountAdConfig adConfig);
                 return result && adConfig.CanShow(Level - 1);
             default:
                 return IsAdEnabledAt(adPlacement, Level);
@@ -69,12 +69,12 @@ public class AdsCondition : IAdsCondition
 
     public string RewardedAdNetwork()
     {
-        return Sdk.RemoteConfig.RewardedAdNetwork;
+        return SdkServices.RemoteConfig.RewardedAdNetwork;
     }
 
     public bool IsRewardedAdEnabled()
     {
-        return Sdk.RemoteConfig.RewardedAdEnabled;
+        return SdkServices.RemoteConfig.RewardedAdEnabled;
     }
 
     public bool IsRewardedAdEnabledAt(string adPlacement)
@@ -85,8 +85,8 @@ public class AdsCondition : IAdsCondition
 
     private bool IsAdEnabledAt(string adPlacement, int level)
     {
-        if (Sdk.RemoteConfig == null) return false;
-        bool result = Sdk.RemoteConfig.TryGetAdConfig(adPlacement, out AdConfig adConfig);
+        if (SdkServices.RemoteConfig == null) return false;
+        bool result = SdkServices.RemoteConfig.TryGetAdConfig(adPlacement, out AdConfig adConfig);
         return result && adConfig.Enabled && level >= adConfig.LevelShow;
     }
 }

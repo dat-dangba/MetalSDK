@@ -15,10 +15,9 @@ public class BoosterManager : BaseBoosterManager<ItemType, BoosterSo>
     {
         get
         {
-            SaveManager saveManager = ServiceLocator.Game.Get<SaveManager>();
             return new Dictionary<ItemType, SaveValue<int>>()
             {
-                // { ItemType.Hammer, saveManager.DataSave.HammerSaveValue },
+                // { ItemType.Hammer, GameServices.Data.HammerSaveValue },
             };
         }
     }

@@ -11,7 +11,7 @@ public class AdsManager : BaseAdsManager
     {
 #if HAS_METAL_GAME_ANALYTICS
         //todo: TrackAdRevenue
-        Sdk.GameAnalytics.TrackAdRevenue(
+        SdkServices.GameAnalytics.TrackAdRevenue(
             new AdRevenueEvent(
                 data.Source,
                 data.Revenue,
