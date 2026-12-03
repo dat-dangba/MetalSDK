@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Metal;
 using UnityEngine;
 
 public class RewardManager : BaseRewardManager<ItemType>

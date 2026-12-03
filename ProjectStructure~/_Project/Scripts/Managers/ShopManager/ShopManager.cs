@@ -1,5 +1,4 @@
 using System;
-using Metal;
 using Metal.BaseGame;
 using UnityEngine;
 

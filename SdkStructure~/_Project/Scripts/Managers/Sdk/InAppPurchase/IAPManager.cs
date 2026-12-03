@@ -1,7 +1,8 @@
-using Metal;
-using Metal.GameAnalytics;
 using Metal.IAP;
 using UnityEngine;
+#if HAS_METAL_GAME_ANALYTICS
+using Metal.GameAnalytics;
+#endif
 
 public class IAPManager : BaseIAPManager
 {
@@ -20,14 +21,14 @@ public class IAPManager : BaseIAPManager
                     purchaseData.Token
                 )
                 {
-                    // LevelId = ,
-                    // LevelAttempt = ,
-                    // LevelProgress = ,
-                    // LevelType = ,
-                    // IapPlacement = ,
-                    // IapProductId = ,
-                    // IapOrderId = ,
-                    // IapTransactionId =
+                    LevelId = GameServices.Data.Level + 1,
+                    LevelAttempt = GameServices.Data.LevelAttempt,
+                    LevelProgress = GameServices.Game.GetLevelProgress(),
+                    LevelType = "main",
+                    IapPlacement = purchaseData.Placement,
+                    IapProductId = purchaseData.Id,
+                    IapOrderId = purchaseData.OrderId,
+                    IapTransactionId = purchaseData.TransactionId
                 }
             );
         }
@@ -49,7 +50,6 @@ public class IAPManager : BaseIAPManager
             return false;
         }
 
-        // Gói IsRemoveAds là NonConsumable: trạng thái đã mua do BaseIAPManager quản lý (IsProductPurchased)
         if (product.RewardDatas is { Count: > 0 })
         {
             GameServices.Reward.Receive(product.RewardDatas);

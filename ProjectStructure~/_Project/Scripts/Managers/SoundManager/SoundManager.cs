@@ -1,4 +1,3 @@
-using Metal;
 using Metal.BaseGame;
 #if UNITY_EDITOR
 using Metal.Editor;

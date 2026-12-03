@@ -1,4 +1,3 @@
-using Metal;
 using Metal.BaseGame;
 
 public class LivesManager : BaseLivesManager

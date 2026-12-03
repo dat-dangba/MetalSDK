@@ -1,7 +1,7 @@
-using System.Collections.Generic;
-using Metal;
 using Metal.Ads;
+#if HAS_METAL_GAME_ANALYTICS
 using Metal.GameAnalytics;
+#endif
 
 public class AdsManager : BaseAdsManager
 {
@@ -20,10 +20,10 @@ public class AdsManager : BaseAdsManager
                 data.AdPlacement,
                 data.Currency)
             {
-                // LevelId = ,
-                // LevelAttempt = ,
-                // LevelProgress = ,
-                // LevelType = "main"
+                LevelId = GameServices.Data.Level + 1,
+                LevelAttempt = GameServices.Data.LevelAttempt,
+                LevelProgress = GameServices.Game.GetLevelProgress(),
+                LevelType = "main"
             }
         );
 #endif

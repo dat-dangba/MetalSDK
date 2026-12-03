@@ -1,4 +1,3 @@
-using Metal;
 using Metal.Ads;
 
 public class AdsCondition : IAdsCondition

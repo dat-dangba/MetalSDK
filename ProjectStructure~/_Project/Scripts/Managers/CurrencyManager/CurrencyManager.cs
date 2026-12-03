@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Metal;
 using Metal.BaseGame;
 
 public class CurrencyManager : GameResourceManager<ItemType>
