@@ -15,7 +15,7 @@ namespace Metal.Editor
         {
             RegistryHelper.AddRegistryEdm4U();
             // string package = $"{PackageConstant.EDM4U_PACKAGE_ID}@{PackageConstant.EDM4U_VERSION}";
-            string package = $"{PackageConstant.EDM4_U_GOOGLE_PACKAGE_ID}";
+            string package = $"{PackageConstant.EDM4_U_UNITY_PACKAGE_ID}";
             InstallPackageHelper.Install(package,
                 () =>
                 {
