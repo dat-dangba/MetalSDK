@@ -1,9 +1,10 @@
+using System;
 using Metal.BaseGame;
 using Teo.AutoReference;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class LoadingUI : BaseLoading
+public partial class LoadingUI : BaseLoading
 {
     [SerializeField, GetInChildren, Name("Progress")]
     private Image _progress;
@@ -15,12 +16,12 @@ public class LoadingUI : BaseLoading
 
     protected override void LoadingDone()
     {
-#if HAS_METAL_ADS
-        SdkServices.Ads.ShowAppOpenAd(AdPlacement.APP_OPEN_AD_START_GAME, isShown => { ActivateNextScene(); });
-#else
-        ActivateNextScene();
-#endif
+        var handled = false;
+        ShowAppOpenAd(ActivateNextScene, ref handled);
+        if (!handled) ActivateNextScene();
     }
 
     protected override float LoadingTimeOut => 20;
+
+    partial void ShowAppOpenAd(Action onAdClosed, ref bool handled);
 }
