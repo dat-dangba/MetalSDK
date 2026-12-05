@@ -15,7 +15,11 @@ public class LoadingUI : BaseLoading
 
     protected override void LoadingDone()
     {
+#if HAS_METAL_ADS
+        SdkServices.Ads.ShowAppOpenAd(AdPlacement.APP_OPEN_AD_START_GAME, isShown => { ActivateNextScene(); });
+#else
         ActivateNextScene();
+#endif
     }
 
     protected override float LoadingTimeOut => 20;
